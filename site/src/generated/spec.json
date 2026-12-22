@@ -1,0 +1,130 @@
+{
+  "version": "0.1.0",
+  "schema": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"additionalProperties\": false,\n  \"description\": \"Direction-authenticated, replay-proof NDJSON IPC wire frame.\",\n  \"properties\": {\n    \"kind\": {\n      \"minLength\": 1,\n      \"type\": \"string\"\n    },\n    \"mac\": {\n      \"pattern\": \"^[0-9a-f]{64}$\",\n      \"type\": \"string\"\n    },\n    \"payload\": {},\n    \"seq\": {\n      \"minimum\": 1,\n      \"type\": \"integer\"\n    },\n    \"session_id\": {\n      \"minLength\": 1,\n      \"pattern\": \"^[!-~]+$\",\n      \"type\": \"string\"\n    },\n    \"v\": {\n      \"const\": 1,\n      \"type\": \"integer\"\n    }\n  },\n  \"required\": [\n    \"v\",\n    \"session_id\",\n    \"seq\",\n    \"kind\",\n    \"payload\",\n    \"mac\"\n  ],\n  \"title\": \"WireFrame\",\n  \"type\": \"object\"\n}",
+  "usage": "Usage:\n  ipc-wire-guard keygen\n  ipc-wire-guard sign --secret <hex> --session <id> --direction <client_to_server|server_to_client> --seq <n> --kind <kind> --payload <json>\n  ipc-wire-guard verify --secret <hex> --session <id> --direction <client_to_server|server_to_client> --expected-seq <n> [--allow-kind <kind>...] [--max-bytes <n>] --line <ndjson>\n  ipc-wire-guard schema\n  ipc-wire-guard [--help | -h | help | --version | -V]",
+  "fields": [
+    {
+      "name": "v",
+      "type": "u8",
+      "constraints": "Protocol version; pinned to `1` (`PROTOCOL_VERSION`)."
+    },
+    {
+      "name": "session_id",
+      "type": "string",
+      "constraints": "Non-empty printable ASCII without whitespace (`0x21..=0x7E`)."
+    },
+    {
+      "name": "seq",
+      "type": "u64",
+      "constraints": "Strictly monotonic 1-based counter per traffic direction (`>= 1`)."
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "constraints": "Non-empty application message type validated against `MessagePolicy`."
+    },
+    {
+      "name": "payload",
+      "type": "JSON",
+      "constraints": "Any valid JSON value; canonicalized recursively by sorted object keys for MAC computation."
+    },
+    {
+      "name": "mac",
+      "type": "string",
+      "constraints": "Lowercase 64-character hex-encoded `HMAC-SHA256` tag."
+    }
+  ],
+  "errors": [
+    {
+      "variant": "RandomFailed",
+      "message": "OS CSPRNG unavailable: {0}"
+    },
+    {
+      "variant": "InvalidSecretLength",
+      "message": "invalid secret key length (expected 32 bytes, got {0})"
+    },
+    {
+      "variant": "InvalidHex",
+      "message": "invalid hex encoding: {0}"
+    },
+    {
+      "variant": "InvalidSessionId",
+      "message": "invalid session_id: must be non-empty printable ASCII without whitespace"
+    },
+    {
+      "variant": "FrameTooLarge",
+      "message": "frame size {actual} bytes exceeds maximum {max} bytes"
+    },
+    {
+      "variant": "EmbeddedNewline",
+      "message": "NDJSON frame contains embedded newline"
+    },
+    {
+      "variant": "InvalidJson",
+      "message": "malformed frame JSON: {0}"
+    },
+    {
+      "variant": "UnsupportedVersion",
+      "message": "unsupported protocol version {0} (expected 1)"
+    },
+    {
+      "variant": "SessionMismatch",
+      "message": "session_id mismatch"
+    },
+    {
+      "variant": "SequenceMismatch",
+      "message": "sequence mismatch: expected {expected}, got {got}"
+    },
+    {
+      "variant": "SequenceExhausted",
+      "message": "sequence counter exhausted"
+    },
+    {
+      "variant": "DisallowedKind",
+      "message": "message kind `{kind}` is not permitted in direction `{direction}`"
+    },
+    {
+      "variant": "MacMismatch",
+      "message": "HMAC authentication failed (tampered, wrong key, or reflected frame)"
+    }
+  ],
+  "scope": "`ipc-wire-guard` provides message authenticity, integrity, directional isolation, and replay protection—not payload confidentiality. Combine with OS pipe/socket ACLs or an AEAD layer if confidentiality against same-user observers is required.",
+  "stride": [
+    {
+      "threat": "**Spoofing**",
+      "vector": "Rogue local process injecting unsigned frames over pipe/socket",
+      "control": "`HMAC-SHA256` with 32-byte OS CSPRNG shared secret",
+      "caller": "Deliver the ephemeral session secret over an inherited pipe/ACL-restricted channel"
+    },
+    {
+      "threat": "**Tampering**",
+      "vector": "Modifying payload fields, `kind`, `seq`, or injecting unknown JSON keys",
+      "control": "Canonical key-sorted length-prefixed MAC input + `#[serde(deny_unknown_fields)]`",
+      "caller": "Validate application-level payload semantics after wire authentication"
+    },
+    {
+      "threat": "**Repudiation / Replay**",
+      "vector": "Replaying an old `allow` frame, reflecting a peer's own frame back, or transplanting across sessions",
+      "control": "`HKDF-SHA256` directional subkeys + random `session_id` + strictly monotonic `seq` (no gaps, no replays)",
+      "caller": "Bind each new process/pipe connection to a fresh secret and `session_id`"
+    },
+    {
+      "threat": "**Information Disclosure**",
+      "vector": "Secret key material lingering in process memory",
+      "control": "`ZeroizeOnDrop` on `SessionSecret` and `DirectionalKeys`",
+      "caller": "Note: `ipc-wire-guard` provides integrity/authenticity, not transport encryption; use OS pipe ACLs or AEAD if confidentiality against same-user observers is required"
+    },
+    {
+      "threat": "**Denial of Service**",
+      "vector": "Giant `NDJSON` lines exhausting memory before parsing",
+      "control": "Hard `max_frame_bytes` byte-length check before `serde_json` deserialization",
+      "caller": "Apply read timeouts and per-connection frame rate limits"
+    },
+    {
+      "threat": "**Elevation of Privilege**",
+      "vector": "Compromised UI process invoking daemon-only control verbs",
+      "control": "Per-direction `MessagePolicy` allowlists enforced before returning verified frames",
+      "caller": "Run UI and privileged/action processes with distinct directional allowlists"
+    }
+  ]
+}
