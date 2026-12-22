@@ -1,0 +1,37 @@
+/* Blueprint palette and scale. Text pairings are checked in contrast.test.ts. */
+:root {
+  --color-canvas: #0B1320;
+  --color-grid: rgba(56, 89, 138, 0.14);
+  --color-panel: #111C2E;
+  --color-recess: #080E18;
+  --color-line: #223554;
+  --color-control: #5F779E;
+  --color-ink: #F4F1EA;
+  --color-muted: #94A8C7;
+  --color-key: #D9A441;
+  --color-pass: #38B27E;
+  --color-fail: #E05252;
+
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.625rem;
+  --text-h2: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-h1: clamp(2.5rem, 1.7rem + 3vw, 4rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-24: 96px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --rule: 1px solid var(--color-line);
+}

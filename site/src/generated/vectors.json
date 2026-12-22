@@ -1,0 +1,357 @@
+{
+  "signed": [
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "{\"b\":2,\"a\":1}",
+      "name": "README payload, client to server",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "server_to_client",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "{\"b\":2,\"a\":1}",
+      "name": "same input, server to client",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"935e67c20d6834d5a4398bddb77f7cd0019e9c6cee0bab3b9d8b227b6b1bbae5\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "session-alpha-01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "{\"b\":2,\"a\":1}",
+      "name": "different session salt",
+      "line": "{\"v\":1,\"session_id\":\"session-alpha-01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"46e8abb964c5487f0253ca127873e7dfff2efc4501ffd1edd37e3e0ac74c7e71\"}"
+    },
+    {
+      "secret": "1111111111111111111111111111111111111111111111111111111111111111",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "{\"b\":2,\"a\":1}",
+      "name": "different secret",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"bd365c200062f0622bd618f6985a0ef2cd4615f25d8fa138631499e4521a8a7c\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 4294967299,
+      "kind": "ping",
+      "payload": "{\"b\":2,\"a\":1}",
+      "name": "sequence above 32 bits",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":4294967299,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"e1255d2b3079386e99a3a2f1e5ce82500858d6ccadd0aeaf28bfe48dd49e929f\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "{\"z\":1,\"a\":[{\"d\":4,\"c\":3},{\"y\":\"hi\",\"x\":true}]}",
+      "name": "nested objects inside arrays",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":[{\"c\":3,\"d\":4},{\"x\":true,\"y\":\"hi\"}],\"z\":1},\"mac\":\"f9c16ffaa66fd8003198448e5259768ade1ef8ae1055942494317a4365784276\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "{\"b\":0,\"10\":1,\"9\":2,\"a\":3}",
+      "name": "integer-like keys sort as strings",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"10\":1,\"9\":2,\"a\":3,\"b\":0},\"mac\":\"78f36328aea35d5b5a85050c3114221c2bfdebeda3e9cc2a88254a5ec0e95690\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "{\"😀\":1,\"～\":2,\"é\":3}",
+      "name": "keys sort by code point, not UTF-16 unit",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"é\":3,\"～\":2,\"😀\":1},\"mac\":\"16c8d24a0f5d490489b9a20101894588880fc10c9cf49e9a8f5adbe3a3cf8ff4\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "{\"s\":\"\\u0000\\b\\t\\n\\f\\r\\u001f\\\"\\\\/ é😀\"}",
+      "name": "string escapes",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"s\":\"\\u0000\\b\\t\\n\\f\\r\\u001f\\\"\\\\/ é😀\"},\"mac\":\"d6a13dbb22c0624c5fc24c27d0b0b81df19f033611d43d30edbfef6a7420eab1\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "[null,true,false,-7,0.5,\"\",{},[]]",
+      "name": "scalars",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":[null,true,false,-7,0.5,\"\",{},[]],\"mac\":\"d9d67873c7996e67b35f7d26a11f76109020628d636cb1e2bd71454e40c2ed8f\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "ping",
+      "payload": "\"hello\"",
+      "name": "bare string payload",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":\"hello\",\"mac\":\"819ee1b8502f71eec0eedacd1c34064b523baae541ab612f5935c798382ba65f\"}"
+    },
+    {
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "seq": 1,
+      "kind": "présence",
+      "payload": "{\"b\":2,\"a\":1}",
+      "name": "non-ASCII kind",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"présence\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"55c604a16daf896ccf7b94b7f10fdac18dbb6ea9641184d19c213a86ace04766\"}"
+    }
+  ],
+  "verified": [
+    {
+      "name": "valid",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": null
+    },
+    {
+      "name": "valid with trailing LF",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}\n",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": null
+    },
+    {
+      "name": "valid with trailing CRLF",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}\r\n",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": null
+    },
+    {
+      "name": "uppercase MAC hex",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7C215E4899EF32BC1C2F945F67470569E96BA0ADCF28746498E4E2C4E6B7D67C\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": null
+    },
+    {
+      "name": "reordered payload keys",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"b\":2,\"a\":1},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": null
+    },
+    {
+      "name": "replay",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 2,
+      "allow": "ping",
+      "max": 65536,
+      "error": "sequence mismatch: expected 2, got 1"
+    },
+    {
+      "name": "gap",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":3,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"c3f8f024f25c420a2ed94300a7aa0f0b41520bc52f42fad984be6b22349090aa\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "sequence mismatch: expected 1, got 3"
+    },
+    {
+      "name": "reflection",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "server_to_client",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "HMAC authentication failed (tampered, wrong key, or reflected frame)"
+    },
+    {
+      "name": "flipped MAC nibble",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"0c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "HMAC authentication failed (tampered, wrong key, or reflected frame)"
+    },
+    {
+      "name": "short MAC",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"abcd\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "HMAC authentication failed (tampered, wrong key, or reflected frame)"
+    },
+    {
+      "name": "tampered payload",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":3},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "HMAC authentication failed (tampered, wrong key, or reflected frame)"
+    },
+    {
+      "name": "unknown field last",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\",\"extra\":1}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "malformed frame JSON: unknown field `extra`, expected one of `v`, `session_id`, `seq`, `kind`, `payload`, `mac` at line 1 column 181"
+    },
+    {
+      "name": "unknown field first",
+      "line": "{\"extra\":1,\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "malformed frame JSON: unknown field `extra`, expected one of `v`, `session_id`, `seq`, `kind`, `payload`, `mac` at line 1 column 8"
+    },
+    {
+      "name": "disallowed kind",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "heartbeat",
+      "max": 65536,
+      "error": "message kind `ping` is not permitted in direction `client_to_server`"
+    },
+    {
+      "name": "foreign session",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "session-beta-02",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "session_id mismatch"
+    },
+    {
+      "name": "forged session",
+      "line": "{\"v\":1,\"session_id\":\"session-beta-02\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "session-beta-02",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "HMAC authentication failed (tampered, wrong key, or reflected frame)"
+    },
+    {
+      "name": "unsupported version",
+      "line": "{\"v\":2,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "unsupported protocol version 2 (expected 1)"
+    },
+    {
+      "name": "embedded newline",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}\n{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"7c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 65536,
+      "error": "NDJSON frame contains embedded newline"
+    },
+    {
+      "name": "oversized before parse",
+      "line": "{not-json:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "ping",
+      "max": 256,
+      "error": "frame size 310 bytes exceeds maximum 256 bytes"
+    },
+    {
+      "name": "disallowed kind outranks wrong sequence",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":3,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"c3f8f024f25c420a2ed94300a7aa0f0b41520bc52f42fad984be6b22349090aa\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 1,
+      "allow": "heartbeat",
+      "max": 65536,
+      "error": "message kind `ping` is not permitted in direction `client_to_server`"
+    },
+    {
+      "name": "wrong sequence outranks bad MAC",
+      "line": "{\"v\":1,\"session_id\":\"9f8c2a1b4d6e7f0123456789abcdef01\",\"seq\":1,\"kind\":\"ping\",\"payload\":{\"a\":1,\"b\":2},\"mac\":\"0c215e4899ef32bc1c2f945f67470569e96ba0adcf28746498e4e2c4e6b7d67c\"}",
+      "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "session": "9f8c2a1b4d6e7f0123456789abcdef01",
+      "direction": "client_to_server",
+      "expected": 2,
+      "allow": "ping",
+      "max": 65536,
+      "error": "sequence mismatch: expected 2, got 1"
+    }
+  ]
+}
