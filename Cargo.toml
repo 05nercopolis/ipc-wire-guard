@@ -1,0 +1,31 @@
+[package]
+name = "ipc-wire-guard"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.88"
+description = "Replay-proof, reflection-proof, direction-authenticated local NDJSON IPC framing protocol using HKDF-SHA256 directional subkeys, monotonic sequence enforcement, and strict schema validation."
+repository = "https://github.com/05nercopolis/ipc-wire-guard"
+keywords = ["ipc", "security", "cryptography", "hmac", "hkdf"]
+categories = ["command-line-utilities", "cryptography", "network-programming"]
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = "deny"
+pedantic = "warn"
+
+[dependencies]
+getrandom = "0.4"
+hkdf = "0.12"
+hmac = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2"
+thiserror = "2"
+zeroize = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+proptest = "1"
