@@ -264,7 +264,7 @@ pub fn decode_hex(s: &str) -> Result<Vec<u8>, WireError> {
     }
 
     let mut out = Vec::with_capacity(raw.len() / 2);
-    for (pair_idx, pair) in raw.chunks_exact(2).enumerate() {
+    for (pair_idx, pair) in raw.as_chunks::<2>().0.iter().enumerate() {
         let hi = decode_nibble(pair[0], pair_idx * 2)?;
         let lo = decode_nibble(pair[1], pair_idx * 2 + 1)?;
         out.push((hi << 4) | lo);
